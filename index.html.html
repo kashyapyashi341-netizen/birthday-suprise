@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Razu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: #8b0000;
+    overflow-y: auto; /* FIXED SCROLL */
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* Button */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: #8b0000;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: #f7c6c7;
+    font-size: 15px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    color: #ffd1dc;
+    font-size: 18px;
+    animation: sparkleFall 4s linear infinite;
+}
+
+@keyframes sparkleFall {
+    0% { transform: translateY(-10vh); opacity:1; }
+    100% { transform: translateY(100vh); opacity:0; }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    animation: confetti 3s linear infinite;
+}
+
+@keyframes confetti {
+    0% { transform: translateY(-10vh) rotate(0); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Big text */
+.big-text {
+    font-size: 60px;
+    margin-top: 100px;
+}
+
+/* Letter card */
+.card {
+    background: linear-gradient(135deg, #f7c6c7, #e0a96d);
+    color: black;
+    padding: 30px;
+    border-radius: 20px;
+    width: 70%;
+    margin: auto;
+    margin-top: 40px;
+    font-size: 20px;
+    line-height: 1.7;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="content">
+    <button onclick="start()">Press ❤️</button>
+</div>
+
+<script>
+
+/* Hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}, 300);
+
+/* Sparkles */
+function createSparkles() {
+    for(let i=0;i<30;i++){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.innerHTML="✨";
+        s.style.left=Math.random()*100+"vw";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),4000);
+    }
+}
+
+/* Confetti */
+function createConfetti() {
+    for(let i=0;i<50;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+/* Step 1 */
+function start(){
+    document.getElementById("content").innerHTML = `
+        <div class="big-text">Happy Birthday Razu 🎉</div>
+        <button onclick="next()">Press</button>
+    `;
+    createConfetti();
+    createSparkles();
+}
+
+/* Step 2 */
+function next(){
+    document.getElementById("content").innerHTML = `
+        <button onclick="showLetter()">Open 💌</button>
+    `;
+}
+
+/* Step 3 */
+function showLetter(){
+    document.getElementById("content").innerHTML = `
+    <div class="card">
+
+    <h2>💌 For You</h2>
+
+    Happy Birthday, Razu 💫<br><br>
+
+I’ve been sitting here thinking about what to write for you, and honestly, nothing ever feels enough when it comes to you. There’s so much I could say, but at the same time, it’s hard to put everything into words. Still, I’ll try, because you really deserve something real.<br><br>
+
+I don’t know exactly when things changed between us, or when you went from being just someone I talk to… to someone I actually look forward to talking to every single day. It wasn’t something big or dramatic, just small moments, random conversations, late replies turning into long talks… and somewhere in between all that, you became important to me.<br><br>
+
+Talking to you is honestly one of the best parts of my day. No matter how I’m feeling, somehow things get a little better after talking to you. You have this way of making everything feel lighter, easier… and I don’t think you even realize how much that means. There’s a comfort in you that’s rare, something that feels safe and real, and I’m really glad I found that in you.<br><br>
+
+Aaj ke din bas yeh lagta hai ki kaash main waha hoti. I wish I could see you, wish you in person, maybe annoy you a little, and just be there while you smile. Distance sometimes feels unfair, especially today, because moments like this are meant to be shared. But even from here, I hope you can feel how special you are, not just today, but always.<br><br>
+
+You’re not just another person in my life, Razu. You’re someone who has quietly taken a place that I didn’t even realize was empty before. You matter to me more than I usually say, maybe more than I show, but it’s there, it’s real. And I think somewhere, you already know that.<br><br>
+
+I really hope your future turns out even better than you imagine. You deserve all the happiness, success, and peace that life has to offer, and I truly mean that. No matter where life takes you or how things change, I just hope you always stay this person.<br><br>
+
+And one thing I know for sure is that I would never want to lose you. What we have, whatever this is, it matters to me. It’s simple, real, and something I genuinely want to keep in my life.<br><br>
+
+On your birthday, I just want you to be happy. Truly happy. I hope you smile without any reason, laugh without holding back, and feel appreciated for who you are. You deserve that and so much more.<br><br>
+
+Aur haan… I’m really, really glad I have you in my life, Razu.<br>
+Maybe more than I ever expected ❤️
+
+    </div>
+    `;
+    createSparkles();
+}
+
+</script>
+
+</body>
+</html>
